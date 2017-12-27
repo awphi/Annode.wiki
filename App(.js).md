@@ -1,4 +1,3 @@
-# App.js
 ## Description
 In the early stages of the project app.js was the only JS file and therefore there is still a fair amount of dependence on that and it's the least optimised module. It's main purposes are **controlling animation** and **managing the currently selected rom and emulator(s)**.
 ## Structure & Heirachy
