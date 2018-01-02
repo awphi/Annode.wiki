@@ -1,0 +1,8 @@
+## Description
+Games.js simply controls the opening and closing of the roms. It relies heavily on Electron's async [ipcMain module](https://electronjs.org/docs/api/ipc-main), Node.js's [Child Processes](https://nodejs.org/api/child_process.html) and Bryan Phelps' [Node Process Windows module](https://github.com/bryphe/node-process-windows). ipcMain is used to communicate with the main process to receive global hotkey presses (Annode uses F2 to kill running roms regardless of the focused window). Node's child processes are used to keep a reference of the running ROM once it's opened and it kill it at the end of runtime and whenever necessary. Finally, Bryan Phelps' Node Process Windows module utilises a C#-based .NET console application to manage windows. This reliance on .NET means Annode is Windows-exclusive which is not an issue for my EP but may be for public release. I chose not to create a custom module to manage windows as I wanted to keep my efforts focused on the Electron, JS aspect of things and use the power of the NPM library to it's full extent.
+## Structure & Heirachy
+Games.js is such a small file with only a single function I chose to not create an arbitrary object as the window scope would not become any less cluttered.
+### Functions
+**openGame** - This takes _(name of game console, name of game)_ and uses the File.js functions to find and run the emulator on the rom with all the necessary configuration.  
+### Events
+**ipcRenderer.on("childProc",...** - This listens for Electron's main process to send out the _childProc_ event. It then simply kills any currently running roms and sets the reference to it back to null so we can start a new one as openGame will not work if a rom is currently running.  
