@@ -1,10 +1,15 @@
 ## Description
 Scraper.js is different to every other module in that it's only loaded on the scraper.html page which is accessed through a specific keybind. Therefore it does not contain an all-encompassing object to house all functionality as the window scope is clean as it is. The scraper.js file effectively reads the _./in_ directory which contains all the roms the user wants to sort and looks up the title of the file on [thegamesdb API](http://thegamesdb.net/api). It then lists all the results in a table for the user to select the correct one and then the rom can be moved into the correct emulator directory with box art and metadata. This provides an easy way for me and users to import roms without manually sorting them and finding boxart & metadata.
 ## Structure & Heirachy
-**platformDict {}** - This is used as a dictionary which related [thegamesdb's](http://thegamesdb.net) platform IDs to the platform directory on the local system. This is only created on the first scrape as it works by reading the configured value from each emulator's config.yml and therefore _can_ be slow  
-**processQueue []** - An array which contains objects that represent all the roms that need to be 'processed'. The 
+**platformDict {}** - This is used as a dictionary which related [thegamesdb's](http://thegamesdb.net) platform IDs to the platform directory on the local system. This is only created on the first scrape as it works by reading the configured value from each emulator's config.yml and therefore _can_ be slow.  
+**processQueue []** - An array which contains objects that represent all the roms that need to be 'processed'. The objects contain the roms' locations, file names and extensions.  
+**current var** - Very simply just an integer which starts at 0 which represents the currently processing rom in the processQueue.  
 ### Functions
-**Inputs.core.handleInputs** - Core function that takes _(keycode)_ and performs the necessary action based on it, this uses the default keyboard bindings so all other inputs must be normalised to this first  
-#### Gamepad Functions
-**Inputs.gamepad.buttonPressed** - Returns a boolean value as to whether or not a gamepad button is currently pressed  
-**Inputs.gamepad.pollInputs** - Polls the currently pressed gamepad buttons using the buttonPressed function as passes them to the core handleInputs function. This function is ran on an interval and also contains code to stop double presses if the button is still held after a poll.
+**isDirEmpty** - Simply returns a boolean as to whether or not the given dir is empty. This takes _(path to directory)_  
+**processRoms** - This function is the catalyst to all the others, it checks the in directory and if there are roms to be processed it constructs the queue and begins the API lookups by using gamesDBSearch...  
+**gamesDBSearch** - Takes _(search term)_ and uses that to search the [thegamesdb API](http://thegamesdb.net/api). It does this using jQuery's AJAX requests and parses the returned XML to loadResultsToTable for the user to pick the correct result. If no results are found then the table will come up empty and the user will skip that rom.  
+**loadResultsToTable** - Clears the rom selection table then fills it with the given results. Takes _(results (an XML object from thegamesdb), current (the current var so we can get the name of the file from processQueue))_.  
+**confirmChoice** - Next, the user will select a rom and confirm it or press the skip button. This function handles the logic for all of that by taking _(boolean as to whether whether the rom is being skipped or not)_. It will then use **gamesDBFetchGame** to lookup the selected game _(if it's not skipped)_ and copy the current rom over and then go back to **gamesDBSearch** to process the next rom and populate the table with new results.  
+**getPlatformDir** - Simply returns the location of an emulator directory when given it's platform ID, therefore it takes _(platform id)_  
+**createMetadataFile** - Finish later...  
+**gamesDBFetchGame** - Finish later...  
