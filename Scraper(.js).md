@@ -1,0 +1,10 @@
+## Description
+Scraper.js is different to every other module in that it's only loaded on the scraper.html page which is accessed through a specific keybind. Therefore it does not contain an all-encompassing object to house all functionality as the window scope is clean as it is. The scraper.js file effectively reads the _./in_ directory which contains all the roms the user wants to sort and looks up the title of the file on [thegamesdb API](http://thegamesdb.net/api). It then lists all the results in a table for the user to select the correct one and then the rom can be moved into the correct emulator directory with box art and metadata. This provides an easy way for me and users to import roms without manually sorting them and finding boxart & metadata.
+## Structure & Heirachy
+**platformDict {}** - This is used as a dictionary which related [thegamesdb's](http://thegamesdb.net) platform IDs to the platform directory on the local system. This is only created on the first scrape as it works by reading the configured value from each emulator's config.yml and therefore _can_ be slow  
+**processQueue []** - An array which contains objects that represent all the roms that need to be 'processed'. The 
+### Functions
+**Inputs.core.handleInputs** - Core function that takes _(keycode)_ and performs the necessary action based on it, this uses the default keyboard bindings so all other inputs must be normalised to this first  
+#### Gamepad Functions
+**Inputs.gamepad.buttonPressed** - Returns a boolean value as to whether or not a gamepad button is currently pressed  
+**Inputs.gamepad.pollInputs** - Polls the currently pressed gamepad buttons using the buttonPressed function as passes them to the core handleInputs function. This function is ran on an interval and also contains code to stop double presses if the button is still held after a poll.
